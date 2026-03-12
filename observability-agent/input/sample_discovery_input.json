@@ -1,0 +1,257 @@
+{
+  "discovery_id": "disc-test-001",
+  "discovery_timestamp": "2025-11-19T10:00:00.000Z",
+  "tenant_id": "aaaabbbb-1111-2222-3333-ccccddddeeee",
+  "subscriptions": [
+    {
+      "subscription_id": "sub-prod-001",
+      "subscription_name": "Production",
+      "state": "Enabled"
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "/subscriptions/sub-prod-001/resourceGroups/rg-web/providers/Microsoft.Compute/virtualMachines/vm-web-prod",
+      "resource_name": "vm-web-prod",
+      "resource_type": "Microsoft.Compute/virtualMachines",
+      "location": "eastus",
+      "resource_group": "rg-web",
+      "subscription_id": "sub-prod-001",
+      "tags": {
+        "environment": "production",
+        "criticality": "high"
+      },
+      "properties": {
+        "vmSize": "Standard_D2s_v3",
+        "osType": "Linux"
+      },
+      "observability_config": {
+        "diagnostic_settings": [
+          {
+            "name": "diag-settings-1",
+            "logs": [
+              {
+                "category": "Administrative",
+                "enabled": true,
+                "retentionDays": 90
+              },
+              {
+                "category": "Security",
+                "enabled": true,
+                "retentionDays": 90
+              }
+            ],
+            "metrics": [
+              {
+                "category": "AllMetrics",
+                "enabled": true,
+                "retentionDays": 30
+              }
+            ],
+            "workspaceId": "/subscriptions/sub-prod-001/resourceGroups/rg-monitoring/providers/Microsoft.OperationalInsights/workspaces/law-central"
+          }
+        ],
+        "log_analytics_workspaces": [
+          "/subscriptions/sub-prod-001/resourceGroups/rg-monitoring/providers/Microsoft.OperationalInsights/workspaces/law-central"
+        ],
+        "application_insights": null,
+        "alert_rules": [
+          {
+            "name": "vm-cpu-alert",
+            "severity": "Warning",
+            "condition": "Percentage CPU > 80",
+            "enabled": true,
+            "actionGroups": ["/subscriptions/sub-prod-001/resourceGroups/rg-monitoring/providers/microsoft.insights/actionGroups/ag-ops"]
+          },
+          {
+            "name": "vm-memory-alert",
+            "severity": "Warning",
+            "condition": "Available Memory Bytes < 1073741824",
+            "enabled": true,
+            "actionGroups": ["/subscriptions/sub-prod-001/resourceGroups/rg-monitoring/providers/microsoft.insights/actionGroups/ag-ops"]
+          }
+        ],
+        "metrics_enabled": true,
+        "logs_enabled": true,
+        "retention_days": 90
+      },
+      "arm_template": null,
+      "dependencies": [
+        "/subscriptions/sub-prod-001/resourceGroups/rg-web/providers/Microsoft.Network/networkInterfaces/vm-web-prod-nic"
+      ]
+    },
+    {
+      "resource_id": "/subscriptions/sub-prod-001/resourceGroups/rg-web/providers/Microsoft.Web/sites/app-web-prod",
+      "resource_name": "app-web-prod",
+      "resource_type": "Microsoft.Web/sites",
+      "location": "eastus",
+      "resource_group": "rg-web",
+      "subscription_id": "sub-prod-001",
+      "tags": {
+        "environment": "production",
+        "criticality": "high"
+      },
+      "properties": {
+        "kind": "app",
+        "enabled": true
+      },
+      "observability_config": {
+        "diagnostic_settings": [
+          {
+            "name": "diag-settings-appservice",
+            "logs": [
+              {
+                "category": "AppServiceHTTPLogs",
+                "enabled": true,
+                "retentionDays": 60
+              },
+              {
+                "category": "AppServiceConsoleLogs",
+                "enabled": true,
+                "retentionDays": 60
+              }
+            ],
+            "metrics": [
+              {
+                "category": "AllMetrics",
+                "enabled": true,
+                "retentionDays": 30
+              }
+            ],
+            "workspaceId": "/subscriptions/sub-prod-001/resourceGroups/rg-monitoring/providers/Microsoft.OperationalInsights/workspaces/law-central"
+          }
+        ],
+        "log_analytics_workspaces": [
+          "/subscriptions/sub-prod-001/resourceGroups/rg-monitoring/providers/Microsoft.OperationalInsights/workspaces/law-central"
+        ],
+        "application_insights": {
+          "id": "/subscriptions/sub-prod-001/resourceGroups/rg-monitoring/providers/Microsoft.Insights/components/appinsights-web",
+          "instrumentationKey": "abcd1234-5678-90ab-cdef-1234567890ab",
+          "connectionString": "InstrumentationKey=abcd1234-5678-90ab-cdef-1234567890ab"
+        },
+        "alert_rules": [
+          {
+            "name": "app-http5xx-alert",
+            "severity": "Error",
+            "condition": "Http5xx > 10",
+            "enabled": true,
+            "actionGroups": ["/subscriptions/sub-prod-001/resourceGroups/rg-monitoring/providers/microsoft.insights/actionGroups/ag-ops"]
+          }
+        ],
+        "metrics_enabled": true,
+        "logs_enabled": true,
+        "retention_days": 60
+      },
+      "arm_template": null,
+      "dependencies": []
+    },
+    {
+      "resource_id": "/subscriptions/sub-prod-001/resourceGroups/rg-web/providers/Microsoft.Network/networkSecurityGroups/nsg-web-prod",
+      "resource_name": "nsg-web-prod",
+      "resource_type": "Microsoft.Network/networkSecurityGroups",
+      "location": "eastus",
+      "resource_group": "rg-web",
+      "subscription_id": "sub-prod-001",
+      "tags": {
+        "environment": "production"
+      },
+      "properties": {},
+      "observability_config": {
+        "diagnostic_settings": [],
+        "log_analytics_workspaces": [],
+        "application_insights": null,
+        "alert_rules": [],
+        "metrics_enabled": false,
+        "logs_enabled": false,
+        "retention_days": null
+      },
+      "arm_template": null,
+      "dependencies": []
+    },
+    {
+      "resource_id": "/subscriptions/sub-prod-001/resourceGroups/rg-db/providers/Microsoft.Sql/servers/sql-prod-001",
+      "resource_name": "sql-prod-001",
+      "resource_type": "Microsoft.Sql/servers",
+      "location": "eastus",
+      "resource_group": "rg-db",
+      "subscription_id": "sub-prod-001",
+      "tags": {
+        "environment": "production",
+        "criticality": "critical"
+      },
+      "properties": {
+        "administratorLogin": "sqladmin",
+        "version": "12.0"
+      },
+      "observability_config": {
+        "diagnostic_settings": [
+          {
+            "name": "diag-settings-sql",
+            "logs": [
+              {
+                "category": "SQLSecurityAuditEvents",
+                "enabled": true,
+                "retentionDays": 30
+              }
+            ],
+            "metrics": [
+              {
+                "category": "AllMetrics",
+                "enabled": true,
+                "retentionDays": 30
+              }
+            ],
+            "workspaceId": "/subscriptions/sub-prod-001/resourceGroups/rg-monitoring/providers/Microsoft.OperationalInsights/workspaces/law-central"
+          }
+        ],
+        "log_analytics_workspaces": [
+          "/subscriptions/sub-prod-001/resourceGroups/rg-monitoring/providers/Microsoft.OperationalInsights/workspaces/law-central"
+        ],
+        "application_insights": null,
+        "alert_rules": [],
+        "metrics_enabled": true,
+        "logs_enabled": true,
+        "retention_days": 30
+      },
+      "arm_template": null,
+      "dependencies": []
+    },
+    {
+      "resource_id": "/subscriptions/sub-prod-001/resourceGroups/rg-web/providers/Microsoft.Compute/virtualMachines/vm-dev-test",
+      "resource_name": "vm-dev-test",
+      "resource_type": "Microsoft.Compute/virtualMachines",
+      "location": "eastus",
+      "resource_group": "rg-web",
+      "subscription_id": "sub-prod-001",
+      "tags": {
+        "environment": "development"
+      },
+      "properties": {
+        "vmSize": "Standard_B2s",
+        "osType": "Linux"
+      },
+      "observability_config": {
+        "diagnostic_settings": [],
+        "log_analytics_workspaces": [],
+        "application_insights": null,
+        "alert_rules": [],
+        "metrics_enabled": false,
+        "logs_enabled": false,
+        "retention_days": null
+      },
+      "arm_template": null,
+      "dependencies": []
+    }
+  ],
+  "resource_summary": {
+    "Microsoft.Compute/virtualMachines": 2,
+    "Microsoft.Web/sites": 1,
+    "Microsoft.Network/networkSecurityGroups": 1,
+    "Microsoft.Sql/servers": 1
+  },
+  "metadata": {
+    "total_resources": 5,
+    "total_subscriptions": 1,
+    "discovery_method": "AzOps"
+  }
+}

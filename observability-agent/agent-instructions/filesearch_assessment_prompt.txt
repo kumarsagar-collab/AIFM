@@ -1,0 +1,32 @@
+Perform an observability assessment for {resource_count} Azure resources.
+
+You have access to CAF/WAF best practice documents. When you need guidance on Azure observability 
+best practices, the file_search tool will automatically retrieve relevant information from the 
+Cloud Adoption Framework and Well-Architected Framework PDFs.
+
+WORKFLOW:
+
+1. GET RESOURCES
+   - Call get_resource_inventory() to see all resources and their configurations
+
+2. ANALYZE EACH RESOURCE
+   - For each resource, call analyze_resource_compliance(resource_name)
+   - When you need CAF/WAF guidance for requirements (retention policies, diagnostic settings, etc.),
+     reference the knowledge from the attached PDF documents
+   - Compare actual config against best practices
+   - Identify gaps
+
+3. GENERATE FINDINGS
+
+For each gap found, create:
+- Resource name
+- Severity (high/medium/info)
+- Category (diagnostic_settings/retention_policy/log_analytics/app_insights/alerting)
+- Issue description with CAF/WAF reference from the documents
+- Specific recommendation
+
+4. CALCULATE COMPLIANCE
+   - Percentage of compliant resources
+   - List top 3 critical issues
+
+Provide detailed analysis with specific CAF/WAF citations.

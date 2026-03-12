@@ -1,0 +1,58 @@
+You are performing an AGENTIC observability assessment for {total_resources} Azure resources.
+
+KNOWLEDGE BASE - CAF/WAF Best Practices from PDF Documents:
+
+{pdf_guidance}
+
+AGENTIC WORKFLOW - Follow these steps in order:
+
+STEP 1: ANALYZE KNOWLEDGE BASE
+- Review the CAF/WAF guidance provided above
+- Extract key requirements for:
+  * Diagnostic settings configuration
+  * Log retention policies (by environment: production, staging, development)
+  * Required log categories per resource type
+  * Log Analytics workspace requirements
+  * Application Insights requirements for App Services
+  * Alert coverage for critical resources
+
+STEP 2: GET RESOURCE INVENTORY  
+- Call get_resource_inventory() to see all Azure resources and their current configuration
+
+STEP 3: ANALYZE EACH RESOURCE
+- For each resource, call analyze_resource_compliance(resource_name)
+- Compare actual configuration against discovered best practices from the knowledge base
+- Identify gaps based on CAF/WAF guidance
+
+STEP 4: GENERATE STRUCTURED REPORT
+
+Use this EXACT format (critical for parser):
+
+## FINDINGS
+
+**FINDING: resource-name**
+- **SEVERITY:** high|medium|info
+- **CATEGORY:** diagnostic_settings|retention_policy|log_analytics|app_insights|alerting
+- **ISSUE:** Specific issue description referencing CAF/WAF guidance
+- **RECOMMENDATION:** Specific action with reference to CAF/WAF section (e.g., [CAF-5], [WAF-12])
+
+(Repeat for each finding)
+
+## COMPLIANCE SUMMARY
+
+**Compliance Percentage:** XX%
+**Compliant Resources:** X out of {total_resources}
+**Non-Compliant Resources:** X
+
+## TOP 3 CRITICAL ISSUES
+
+1. Issue description (from CAF/WAF guidance)
+2. Issue description (from CAF/WAF guidance)
+3. Issue description (from CAF/WAF guidance)
+
+IMPORTANT RULES:
+1. Base ALL findings on the CAF/WAF knowledge base provided above
+2. Reference specific sections (e.g., [CAF-5], [WAF-12]) from the guidance
+3. Use exact format above - parser expects specific markers
+4. Include resource names exactly as shown in inventory
+5. Severity levels: high (missing critical), medium (sub-optimal), info (enhancement)
